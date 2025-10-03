@@ -1,17 +1,142 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Hello World</title>
-    <link rel="stylesheet" href="style.css">
-  </head>
-  <body>
-    <main>
-        <h1>Hello World</h1>
-        <div id="content"></div>
-    </main>
-	<script src="script.js"></script>
-  </body>
-</html>
+
+<head>
+  <title>Clipboard</title>
+
+  <link
+    rel="icon"
+    type="image/png"
+    href="favicon.png"
+  >
+
+  <!-- Fonts via Adobe -->
+  <link
+    rel="stylesheet"
+    href="https://use.typekit.net/gsh0vna.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="/style.css"
+    type="text/css"
+  >
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+</head>
+
+<body>
+
+  <main>
+
+    <!-- Here is the input form for new TODO items. Note the id on these elements. It will be used by JavaScript to make dynamic things happen. -->
+    <form autocomplete="off">
+
+
+      <fieldset>
+
+        <h2><a href="/">📋<span>Clip</span></a></h2>
+        <input
+          type="radio"
+          name="mode"
+          value="send"
+          id="sendMode"
+        />
+        <label for="sendMode">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            fill="currentColor"
+            stroke-width="0"
+            viewBox="0 0 24 24"
+            height="1em"
+            width="1em"
+          >
+            <path
+              d="M2 5.5V3.9934C2 3.44476 2.45531 3 2.9918 3H21.0082C21.556 3 22 3.44495 22 3.9934V20.0066C22 20.5552 21.5447 21 21.0082 21H2.9918C2.44405 21 2 20.5551 2 20.0066V19H20V7.3L12 14.5L2 5.5ZM0 10H5V12H0V10ZM0 15H8V17H0V15Z"
+            />
+          </svg>
+          <span>Send</span>
+        </label>
+
+        <input
+          checked="checked"
+          type="radio"
+          name="mode"
+          value="receive"
+          id="receiveMode"
+        />
+        <label for="receiveMode">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            fill="currentColor"
+            stroke-width="0"
+            viewBox="0 0 20 20"
+            aria-hidden="true"
+            height="1em"
+            width="1em"
+          >
+            <path
+              d="M10 2a.75.75 0 01.75.75v5.59l1.95-2.1a.75.75 0 111.1 1.02l-3.25 3.5a.75.75 0 01-1.1 0L6.2 7.26a.75.75 0 111.1-1.02l1.95 2.1V2.75A.75.75 0 0110 2z"
+            />
+            <path
+              d="M5.273 4.5a1.25 1.25 0 00-1.205.918l-1.523 5.52c-.006.02-.01.041-.015.062H6a1 1 0 01.894.553l.448.894a1 1 0 00.894.553h3.438a1 1 0 00.86-.49l.606-1.02A1 1 0 0114 11h3.47a1.318 1.318 0 00-.015-.062l-1.523-5.52a1.25 1.25 0 00-1.205-.918h-.977a.75.75 0 010-1.5h.977a2.75 2.75 0 012.651 2.019l1.523 5.52c.066.239.099.485.099.732V15a2 2 0 01-2 2H3a2 2 0 01-2-2v-3.73c0-.246.033-.492.099-.73l1.523-5.521A2.75 2.75 0 015.273 3h.977a.75.75 0 010 1.5h-.977z"
+            />
+          </svg>
+          <span>Receive</span>
+        </label>
+      </fieldset>
+      <textarea
+        id="clipboard"
+        name="content"
+        autocomplete="false"
+      ></textarea>
+      <fieldset id="options">
+        <label id="clear">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            fill="currentColor"
+            stroke-width="0"
+            viewBox="0 0 24 24"
+            height="1em"
+            width="1em"
+          >
+            <path
+              fill="none"
+              stroke-width="2"
+              d="M12,22 C17.5228475,22 22,17.5228475 22,12 C22,6.4771525 17.5228475,2 12,2 C6.4771525,2 2,6.4771525 2,12 C2,17.5228475 6.4771525,22 12,22 Z M5,5 L19,19"
+            />
+          </svg> Clear
+        </label>
+        <label id="copy">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            fill="currentColor"
+            stroke-width="0"
+            viewBox="0 0 448 512"
+            height="1em"
+            width="1em"
+          >
+            <path
+              d="M320 448v40c0 13.255-10.745 24-24 24H24c-13.255 0-24-10.745-24-24V120c0-13.255 10.745-24 24-24h72v296c0 30.879 25.121 56 56 56h168zm0-344V0H152c-13.255 0-24 10.745-24 24v368c0 13.255 10.745 24 24 24h272c13.255 0 24-10.745 24-24V128H344c-13.2 0-24-10.8-24-24zm120.971-31.029L375.029 7.029A24 24 0 0 0 358.059 0H352v96h96v-6.059a24 24 0 0 0-7.029-16.97z"
+            />
+          </svg> Copy
+        </label>
+      </fieldset>
+
+    </form>
+    <footer>
+      <p>This app lets you share text between devices. e.g. Use your phone to dictate (speech to text) in "Send" mode.
+        Then, set your laptop to "Receive" dictated text and easily copy it to the clipboard. Note that text is not
+        persisted permanently. Instead we use a single clipboard.json file that is easily overwritten.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
